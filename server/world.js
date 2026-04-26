@@ -96,7 +96,7 @@ export class World {
 
     const dx = Math.abs(x - player.x);
     const dy = Math.abs(y - player.y);
-    if (dx + dy !== 1) return false;
+    if (dx > 1 || dy > 1 || (x === player.x && y === player.y)) return false;
 
     if (!this.isWalkable(x, y)) return false;
 

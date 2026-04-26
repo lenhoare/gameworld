@@ -152,10 +152,27 @@ export class WorldScene extends Phaser.Scene {
     let dx = 0;
     let dy = 0;
 
-    if (this.keys.left.isDown || this.keys.a.isDown) dx = -1;
-    else if (this.keys.right.isDown || this.keys.d.isDown) dx = 1;
-    else if (this.keys.up.isDown || this.keys.w.isDown) dy = -1;
-    else if (this.keys.down.isDown || this.keys.s.isDown) dy = 1;
+    if (this.keys.up.isDown || this.keys.w.isDown) {
+      if (this.keys.right.isDown || this.keys.d.isDown) {
+        dx = 0; dy = -1;
+      } else if (this.keys.left.isDown || this.keys.a.isDown) {
+        dx = -1; dy = 0;
+      } else {
+        dx = -1; dy = -1;
+      }
+    } else if (this.keys.down.isDown || this.keys.s.isDown) {
+      if (this.keys.left.isDown || this.keys.a.isDown) {
+        dx = 0; dy = 1;
+      } else if (this.keys.right.isDown || this.keys.d.isDown) {
+        dx = 1; dy = 0;
+      } else {
+        dx = 1; dy = 1;
+      }
+    } else if (this.keys.left.isDown || this.keys.a.isDown) {
+      dx = -1; dy = 1;
+    } else if (this.keys.right.isDown || this.keys.d.isDown) {
+      dx = 1; dy = -1;
+    }
 
     if (dx !== 0 || dy !== 0) {
       const tx = this.localPlayer.targetX + dx;
